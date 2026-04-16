@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS 2025 — Global Tech Summit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        coral: { 50:'#FFF5F3',100:'#FFE8E3',200:'#FFCFC6',300:'#FFB09F',400:'#FF8A6B',500:'#FF6B5A',600:'#E84530',700:'#C43A2A',800:'#9E3125',900:'#7E2D22' },
+                        mint: { 50:'#E6FFF7',100:'#B3FFE6',200:'#80FFD5',300:'#4DFFC4',400:'#1AFFB3',500:'#00E8A2',600:'#00C78A',700:'#00A672',800:'#00855A',900:'#006442' },
+                        amber: { 50:'#FFFBEB',100:'#FFF3CD',200:'#FFE599',300:'#FFD666',400:'#FFC733',500:'#F5A623',600:'#D4891A',700:'#B36D11',800:'#925008',900:'#713400' },
+                        berry: { 50:'#FDF2F4',100:'#FCE7EB',200:'#F9CED6',300:'#F3A5B5',400:'#EC7C93',500:'#E8456B',600:'#D4305A',700:'#B22648',800:'#8F1F3A',900:'#751B33' },
+                        dark: { 50:'#F5F0E8',100:'#E8E0D4',200:'#D4C9B8',300:'#B0A48E',400:'#8C7F68',500:'#685B44',600:'#4A4030',700:'#2A2520',800:'#1A1714',900:'#0B0E11' }
+                    },
+                    fontFamily: {
+                        display: ['"Cormorant Garamond"','serif'],
+                        heading: ['"Space Grotesk"','sans-serif'],
+                        body: ['"DM Sans"','sans-serif'],
+                        nav: ['"Sora"','sans-serif'],
+                        accent: ['"Bebas Neue"','sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html.theme-transitioning,html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transitioning *::after{transition:background-color .4s ease,border-color .4s ease,color .4s ease,box-shadow .4s ease!important}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#FF6B5A40;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#FF6B5A80}
+        .drawer-overlay{opacity:0;pointer-events:none;transition:opacity .4s cubic-bezier(.22,1,.36,1)}.drawer-overlay.active{opacity:1;pointer-events:all}
+        .drawer-panel{transform:translateX(100%) perspective(900px) rotateY(-10deg);transform-origin:left center;transition:transform .55s cubic-bezier(.22,1,.36,1)}.drawer-overlay.active .drawer-panel{transform:translateX(0) perspective(900px) rotateY(0deg)}
+        .drawer-edge{transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.22,1,.36,1) .08s}.drawer-overlay.active .drawer-edge{transform:scaleY(1)}
+        .drawer-item{opacity:0;transform:translateX(50px);transition:opacity .35s ease,transform .35s ease}
+        .drawer-overlay.active .drawer-item:nth-child(1){opacity:1;transform:translateX(0);transition-delay:.15s}
+        .drawer-overlay.active .drawer-item:nth-child(2){opacity:1;transform:translateX(0);transition-delay:.2s}
+        .drawer-overlay.active .drawer-item:nth-child(3){opacity:1;transform:translateX(0);transition-delay:.25s}
+        .drawer-overlay.active .drawer-item:nth-child(4){opacity:1;transform:translateX(0);transition-delay:.3s}
+        .drawer-overlay.active .drawer-item:nth-child(5){opacity:1;transform:translateX(0);transition-delay:.35s}
+        .drawer-overlay.active .drawer-item:nth-child(6){opacity:1;transform:translateX(0);transition-delay:.4s}
+        .drawer-overlay.active .drawer-item:nth-child(7){opacity:1;transform:translateX(0);transition-delay:.45s}
+        .drawer-overlay.active .drawer-item:nth-child(8){opacity:1;transform:translateX(0);transition-delay:.5s}
+        .drawer-item::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,#00E8A2,#1AFFB3);transition:width .3s ease;border-radius:1px}
+        .drawer-item:hover::after{width:100%}
+        @keyframes blob1{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-50px) scale(1.1)}50%{transform:translate(-20px,20px) scale(.95)}75%{transform:translate(50px,30px) scale(1.05)}}
+        @keyframes blob2{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(-40px,30px) scale(1.05)}50%{transform:translate(30px,-40px) scale(1.1)}75%{transform:translate(-20px,-20px) scale(.9)}}
+        @keyframes blob3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,40px) scale(1.15)}66%{transform:translate(-30px,-30px) scale(.85)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(255,107,90,.3)}50%{box-shadow:0 0 40px rgba(255,107,90,.6),0 0 80px rgba(255,107,90,.15)}}
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}.reveal-d5{transition-delay:.5s}.reveal-d6{transition-delay:.6s}.reveal-d7{transition-delay:.7s}.reveal-d8{transition-delay:.8s}
+        .schedule-content{transition:opacity .25s ease,transform .25s ease}.schedule-content.fading{opacity:0;transform:translateY(8px)}
+        .speaker-card{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}.speaker-card:hover{transform:translateY(-8px)}
+        .speaker-card .social-links{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}.speaker-card:hover .social-links{opacity:1;transform:translateY(0)}
+        .speaker-card .speaker-img{transition:transform .6s cubic-bezier(.22,1,.36,1)}.speaker-card:hover .speaker-img{transform:scale(1.08)}
+        .hamburger span{transition:all .3s cubic-bezier(.22,1,.36,1);transform-origin:center}.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}.hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+        .grid-pattern{background-image:linear-gradient(rgba(255,107,90,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,90,.04) 1px,transparent 1px);background-size:60px 60px}
+        .track-alpha{border-left-color:#FF6B5A}.track-beta{border-left-color:#00E8A2}.track-gamma{border-left-color:#F5A623}.track-delta{border-left-color:#E8456B}
+        .floating-ticket{transform:translateY(100px);opacity:0;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .4s ease}.floating-ticket.visible{transform:translateY(0);opacity:1}
+        .tab-btn{position:relative}.tab-btn::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:3px;border-radius:2px;transform:translateX(-50%);transition:width .3s ease}.tab-btn.active::after{width:100%}
+        .tab-btn.at-alpha::after{background:#FF6B5A}.tab-btn.at-beta::after{background:#00E8A2}.tab-btn.at-gamma::after{background:#F5A623}.tab-btn.at-delta::after{background:#E8456B}
+        .sponsor-logo{transition:transform .3s ease,filter .3s ease;filter:grayscale(100%) opacity(.4)}.sponsor-logo:hover{transform:scale(1.08);filter:grayscale(0%) opacity(1)}
+        .noise::before{content:'';position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;pointer-events:none;z-index:0}
+        .glass{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+        @media(max-width:640px){.drawer-panel{width:100%!important;border-radius:0!important}}
+    </style>
+</head>
+<body class="font-body bg-surface-50 dark:bg-dark-900 text-dark-800 dark:text-dark-100 overflow-x-hidden">
+
+    <!-- ============ DRAWER ============ -->
+    <div id="drawerOverlay" class="drawer-overlay fixed inset-0 z-50 bg-black/60 glass">
+        <div id="drawerPanel" class="drawer-panel absolute right-0 top-0 h-full w-[340px] sm:w-[400px] rounded-l-[2rem] overflow-hidden" style="background:linear-gradient(160deg,#1A0A08 0%,#0B0E11 40%,#0D1A15 100%)">
+            <!-- Glowing left edge -->
+            <div class="drawer-edge absolute left-0 top-0 bottom-0 w-[3px]" style="background:linear-gradient(to bottom,#FF6B5A,#00E8A2,#F5A623,#E8456B)"></div>
+            <!-- Decorative circle -->
+            <div class="absolute -right-20 -top-20 w-60 h-60 rounded-full opacity-10" style="background:radial-gradient(circle,#FF6B5A,transparent 70%)"></div>
+            <div class="absolute -left-10 bottom-20 w-40 h-40 rounded-full opacity-10" style="background:radial-gradient(circle,#00E8A2,transparent 70%)"></div>
+            <!-- Content -->
+            <div class="relative h-full flex flex-col px-8 pt-8 pb-6">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-12">
+                    <span class="font-accent text-2xl tracking-widest" style="background:linear-gradient(135deg,#FF6B5A,#F5A623);-webkit-background-clip:text;-webkit-text-fill-color:transparent">NEXUS</span>
+                    <button onclick="closeDrawer()" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors">
+                        <span class="iconify text-white/60 text-lg" data-icon="mdi:close"></span>
+                    </button>
+                </div>
+                <!-- Nav Items -->
+                <nav class="flex-1 flex flex-col gap-1">
+                    <a href="#hero" onclick="closeDrawer()" class="drawer-item relative font-heading text-white/90 text-lg py-3 px-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="text-white/20 font-accent text-sm mr-3">01</span>Home
+                    </a>
+                    <a href="#schedule" onclick="closeDrawer()" class="drawer-item relative font-heading text-white/90 text-lg py-3 px-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="text-white/20 font-accent text-sm mr-3">02</span>Schedule
+                    </a>
+                    <a href="#speakers" onclick="closeDrawer()" class="drawer-item relative font-heading text-white/90 text-lg py-3 px-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="text-white/20 font-accent text-sm mr-3">03</span>Speakers
+                    </a>
+                    <a href="#venue" onclick="closeDrawer()" class="drawer-item relative font-heading text-white/90 text-lg py-3 px-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="text-white/20 font-accent text-sm mr-3">04</span>Venue
+                    </a>
+                    <a href="#sponsors" onclick="closeDrawer()" class="drawer-item relative font-heading text-white/90 text-lg py-3 px-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="text-white/20 font-accent text-sm mr-3">05</span>Sponsors
+                    </a>
+                    <div class="drawer-item my-4 border-t border-white/5"></div>
+                    <a href="#tickets" onclick="closeDrawer()" class="drawer-item relative font-heading text-lg py-3 px-4 rounded-xl text-center font-semibold transition-all" style="background:linear-gradient(135deg,#FF6B5A,#E84530);color:white">
+                        Get Tickets →
+                    </a>
+                </nav>
+                <!-- Bottom socials -->
+                <div class="drawer-item flex items-center gap-4 pt-6 border-t border-white/5">
+                    <span class="text-white/30 text-xs font-nav uppercase tracking-wider">Follow</span>
+                    <a href="#" class="text-white/40 hover:text-mint-500 transition-colors"><span class="iconify text-xl" data-icon="mdi:twitter"></span></a>
+                    <a href="#" class="text-white/40 hover:text-mint-500 transition-colors"><span class="iconify text-xl" data-icon="mdi:instagram"></span></a>
+                    <a href="#" class="text-white/40 hover:text-mint-500 transition-colors"><span class="iconify text-xl" data-icon="mdi:linkedin"></span></a>
+                    <a href="#" class="text-white/40 hover:text-mint-500 transition-colors"><span class="iconify text-xl" data-icon="mdi:youtube"></span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#hero" class="font-accent text-2xl sm:text-3xl tracking-[0.15em] text-coral-500">NEXUS</a>
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8 font-nav text-sm">
+                    <a href="#schedule" class="text-dark-500 dark:text-dark-300 hover:text-coral-500 dark:hover:text-coral-400 transition-colors">Schedule</a>
+                    <a href="#speakers" class="text-dark-500 dark:text-dark-300 hover:text-coral-500 dark:hover:text-coral-400 transition-colors">Speakers</a>
+                    <a href="#venue" class="text-dark-500 dark:text-dark-300 hover:text-coral-500 dark:hover:text-coral-400 transition-colors">Venue</a>
+                    <a href="#sponsors" class="text-dark-500 dark:text-dark-300 hover:text-coral-500 dark:hover:text-coral-400 transition-colors">Sponsors</a>
+                </div>
+                <!-- Right -->
+                <div class="flex items-center gap-3">
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" onclick="toggleTheme()" class="w-9 h-9 rounded-full flex items-center justify-center border border-dark-200 dark:border-dark-600 hover:bg-dark-100 dark:hover:bg-dark-700 transition-all" title="Toggle theme">
+                        <span class="iconify dark:hidden text-lg text-dark-500" data-icon="mdi:weather-night"></span>
+                        <span class="iconify hidden dark:inline text-lg text-dark-300" data-icon="mdi:white-balance-sunny"></span>
+                    </button>
+                    <!-- Desktop CTA -->
+                    <a href="#tickets" class="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-coral-500 text-white font-nav text-sm font-medium hover:bg-coral-600 transition-colors shadow-lg shadow-coral-500/20">
+                        <span class="iconify text-base" data-icon="mdi:ticket-outline"></span> Tickets
+                    </a>
+                    <!-- Hamburger -->
+                    <button id="hamburgerBtn" onclick="openDrawer()" class="hamburger lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]">
+                        <span class="block w-5 h-[2px] bg-dark-700 dark:bg-dark-200 rounded-full"></span>
+                        <span class="block w-5 h-[2px] bg-dark-700 dark:bg-dark-200 rounded-full"></span>
+                        <span class="block w-5 h-[2px] bg-dark-700 dark:bg-dark-200 rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-dark-900">
+        <!-- Animated Blobs -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full opacity-20 animate-[blob1_20s_ease-in-out_infinite]" style="background:radial-gradient(circle,#FF6B5A,transparent 70%);filter:blur(80px)"></div>
+            <div class="absolute top-1/3 right-1/4 w-[400px] h-[400px] rounded-full opacity-15 animate-[blob2_25s_ease-in-out_infinite]" style="background:radial-gradient(circle,#00E8A2,transparent 70%);filter:blur(80px)"></div>
+            <div class="absolute bottom-1/4 left-1/3 w-[350px] h-[350px] rounded-full opacity-15 animate-[blob3_18s_ease-in-out_infinite]" style="background:radial-gradient(circle,#F5A623,transparent 70%);filter:blur(80px)"></div>
+        </div>
+        <!-- Grid Pattern -->
+        <div class="absolute inset-0 grid-pattern opacity-40"></div>
+        <div class="absolute inset-0 noise"></div>
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-20">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 glass mb-8 animate-[float_6s_ease-in-out_infinite]">
+                <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
+                <span class="font-nav text-xs text-white/70 tracking-wider uppercase">March 15–17, 2026 · San Francisco</span>
+            </div>
+            <!-- Heading -->
+            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-white leading-[0.9] tracking-tight mb-6">
+                NEXUS <span class="italic font-normal" style="background:linear-gradient(135deg,#FF6B5A,#F5A623);-webkit-background-clip:text;-webkit-text-fill-color:transparent">2025</span>
+            </h1>
+            <p class="font-heading text-lg sm:text-xl text-white/50 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Where 5,000+ builders, thinkers, and dreamers converge to shape the future of technology. Three days. Four stages. Infinite possibilities.
+            </p>
+            <!-- Countdown -->
+            <div class="flex items-center justify-center gap-4 sm:gap-6 mb-12">
+                <div class="text-center">
+                    <div id="cd-days" class="font-accent text-4xl sm:text-5xl text-white">000</div>
+                    <div class="font-nav text-[10px] text-white/30 uppercase tracking-widest mt-1">Days</div>
+                </div>
+                <span class="font-accent text-3xl text-white/20">:</span>
+                <div class="text-center">
+                    <div id="cd-hours" class="font-accent text-4xl sm:text-5xl text-white">00</div>
+                    <div class="font-nav text-[10px] text-white/30 uppercase tracking-widest mt-1">Hours</div>
+                </div>
+                <span class="font-accent text-3xl text-white/20">:</span>
+                <div class="text-center">
+                    <div id="cd-mins" class="font-accent text-4xl sm:text-5xl text-white">00</div>
+                    <div class="font-nav text-[10px] text-white/30 uppercase tracking-widest mt-1">Mins</div>
+                </div>
+                <span class="font-accent text-3xl text-white/20">:</span>
+                <div class="text-center">
+                    <div id="cd-secs" class="font-accent text-4xl sm:text-5xl text-white">00</div>
+                    <div class="font-nav text-[10px] text-white/30 uppercase tracking-widest mt-1">Secs</div>
+                </div>
+            </div>
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-20">
+                <a href="#tickets" class="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-heading font-semibold text-base animate-[pulseGlow_2s_ease-in-out_infinite]" style="background:linear-gradient(135deg,#FF6B5A,#E84530)">
+                    <span class="iconify text-xl" data-icon="mdi:ticket-outline"></span>
+                    Get Your Pass
+                    <span class="iconify text-lg group-hover:translate-x-1 transition-transform" data-icon="mdi:arrow-right"></span>
+                </a>
+                <a href="#schedule" class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border border-white/10 text-white/70 font-heading font-medium text-base hover:bg-white/5 hover:text-white transition-all glass">
+                    <span class="iconify text-lg" data-icon="mdi:calendar-outline"></span>
+                    View Schedule
+                </a>
+            </div>
+        </div>
+        <!-- Bottom fade -->
+        <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-surface-50 dark:from-dark-900 to-transparent z-10"></div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="relative -mt-16 z-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <div class="reveal reveal-d1 bg-white/70 dark:bg-dark-800/70 glass rounded-2xl p-5 sm:p-6 text-center border border-dark-200/50 dark:border-dark-600/30">
+                <div class="font-accent text-3xl sm:text-4xl text-coral-500 counter" data-target="5000">0</div>
+                <div class="font-nav text-xs text-dark-400 dark:text-dark-300 mt-1 uppercase tracking-wider">Attendees</div>
+            </div>
+            <div class="reveal reveal-d2 bg-white/70 dark:bg-dark-800/70 glass rounded-2xl p-5 sm:p-6 text-center border border-dark-200/50 dark:border-dark-600/30">
+                <div class="font-accent text-3xl sm:text-4xl text-mint-500 counter" data-target="120">0</div>
+                <div class="font-nav text-xs text-dark-400 dark:text-dark-300 mt-1 uppercase tracking-wider">Speakers</div>
+            </div>
+            <div class="reveal reveal-d3 bg-white/70 dark:bg-dark-800/70 glass rounded-2xl p-5 sm:p-6 text-center border border-dark-200/50 dark:border-dark-600/30">
+                <div class="font-accent text-3xl sm:text-4xl text-amber-500 counter" data-target="48">0</div>
+                <div class="font-nav text-xs text-dark-400 dark:text-dark-300 mt-1 uppercase tracking-wider">Sessions</div>
+            </div>
+            <div class="reveal reveal-d4 bg-white/70 dark:bg-dark-800/70 glass rounded-2xl p-5 sm:p-6 text-center border border-dark-200/50 dark:border-dark-600/30">
+                <div class="font-accent text-3xl sm:text-4xl text-berry-500 counter" data-target="4">0</div>
+                <div class="font-nav text-xs text-dark-400 dark:text-dark-300 mt-1 uppercase tracking-wider">Stages</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SCHEDULE ============ -->
+    <section id="schedule" class="py-24 sm:py-32 px-4 sm:px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="reveal text-center mb-16">
+                <span class="font-nav text-xs uppercase tracking-[0.2em] text-coral-500 mb-4 block">Three Days of Learning</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-bold text-dark-800 dark:text-white tracking-tight">Multi-Track Schedule</h2>
+                <p class="font-body text-dark-400 dark:text-dark-300 mt-4 max-w-xl mx-auto">Toggle between stages to plan your perfect summit experience across AI, Web, Security, and Design.</p>
+            </div>
+            <!-- Track Tabs -->
+            <div class="reveal reveal-d2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                <button onclick="switchTrack('alpha')" class="tab-btn at-alpha active font-heading text-sm px-5 py-2.5 rounded-xl border border-dark-200 dark:border-dark-600 transition-all" data-track="alpha">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-coral-500 mr-2"></span>Stage Alpha
+                </button>
+                <button onclick="switchTrack('beta')" class="tab-btn at-beta font-heading text-sm px-5 py-2.5 rounded-xl border border-dark-200 dark:border-dark-600 transition-all" data-track="beta">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-mint-500 mr-2"></span>Stage Beta
+                </button>
+                <button onclick="switchTrack('gamma')" class="tab-btn at-gamma font-heading text-sm px-5 py-2.5 rounded-xl border border-dark-200 dark:border-dark-600 transition-all" data-track="gamma">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mr-2"></span>Stage Gamma
+                </button>
+                <button onclick="switchTrack('delta')" class="tab-btn at-delta font-heading text-sm px-5 py-2.5 rounded-xl border border-dark-200 dark:border-dark-600 transition-all" data-track="delta">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-berry-500 mr-2"></span>Stage Delta
+                </button>
+            </div>
+            <!-- Schedule Grid -->
+            <div id="scheduleGrid" class="schedule-content space-y-3">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SPEAKERS ============ -->
+    <section id="speakers" class="py-24 sm:py-32 px-4 sm:px-6 bg-white/50 dark:bg-dark-800/30 relative">
+        <div class="absolute inset-0 noise"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="reveal text-center mb-16">
+                <span class="font-nav text-xs uppercase tracking-[0.2em] text-mint-500 mb-4 block">Industry Leaders</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-bold text-dark-800 dark:text-white tracking-tight">Featured Speakers</h2>
+                <p class="font-body text-dark-400 dark:text-dark-300 mt-4 max-w-xl mx-auto">Learn from the brightest minds shaping the future of technology, design, and innovation.</p>
+            </div>
+            <div id="speakersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ VENUE ============ -->
+    <section id="venue" class="py-24 sm:py-32 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal text-center mb-16">
+                <span class="font-nav text-xs uppercase tracking-[0.2em] text-amber-500 mb-4 block">Location</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-bold text-dark-800 dark:text-white tracking-tight">The Venue</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+                <!-- Info -->
+                <div class="reveal lg:col-span-2 space-y-6">
+                    <div class="bg-white/70 dark:bg-dark-800/70 glass rounded-2xl p-6 border border-dark-200/50 dark:border-dark-600/30">
+                        <h3 class="font-heading text-xl font-semibold text-dark-800 dark:text-white mb-4">Moscone Center</h3>
+                        <div class="space-y-4 font-body text-sm text-dark-500 dark:text-dark-300">
+                            <div class="flex items-start gap-3">
+                                <span class="iconify text-coral-500 text-lg mt-0.5 shrink-0" data-icon="mdi:map-marker-outline"></span>
+                                <span>747 Howard St, San Francisco,<br>CA 94103, United States</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="iconify text-mint-500 text-lg shrink-0" data-icon="mdi:calendar-range"></span>
+                                <span>March 15 – 17, 2026</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="iconify text-amber-500 text-lg shrink-0" data-icon="mdi:clock-outline"></span>
+                                <span>9:00 AM – 6:00 PM PDT</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="iconify text-berry-500 text-lg shrink-0" data-icon="mdi:airplane"></span>
+                                <span>20 min from SFO Airport</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/70 dark:bg-dark-800/70 glass rounded-2xl p-6 border border-dark-200/50 dark:border-dark-600/30">
+                        <h4 class="font-heading text-sm font-semibold text-dark-800 dark:text-white mb-3 uppercase tracking-wider">Getting There</h4>
+                        <div class="space-y-2 font-body text-sm text-dark-500 dark:text-dark-300">
+                            <p><span class="iconify inline text-dark-400 mr-2" data-icon="mdi:train"></span>BART — Powell St Station (5 min walk)</p>
+                            <p><span class="iconify inline text-dark-400 mr-2" data-icon="mdi:bus"></span>Muni — 14, 30, 45 lines</p>
+                            <p><span class="iconify inline text-dark-400 mr-2" data-icon="mdi:car"></span>Valet parking available on-site</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Map -->
+                <div class="reveal reveal-d3 lg:col-span-3 rounded-2xl overflow-hidden border border-dark-200/50 dark:border-dark-600/30 shadow-2xl shadow-dark-900/10 dark:shadow-black/30">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0863606414726!2d-122.40143468468185!3d37.78416897975772!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085807f619a62df%3A0x491ce2f739477860!2sMoscone%20Center!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-[350px] sm:h-[450px]"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SPONSORS ============ -->
+    <section id="sponsors" class="py-24 sm:py-32 px-4 sm:px-6 bg-white/50 dark:bg-dark-800/30 relative overflow-hidden">
+        <div class="absolute inset-0 noise"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="reveal text-center mb-16">
+                <span class="font-nav text-xs uppercase tracking-[0.2em] text-berry-500 mb-4 block">Our Partners</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-bold text-dark-800 dark:text-white tracking-tight">Sponsors</h2>
+            </div>
+            <!-- Tier Labels -->
+            <div class="reveal reveal-d1 mb-8">
+                <p class="font-accent text-lg tracking-widest text-dark-300 dark:text-dark-400 text-center mb-6">PLATINUM</p>
+                <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-14">
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-4xl sm:text-5xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:google"></span><span class="font-heading font-semibold text-lg text-dark-400 dark:text-dark-300 hidden sm:inline">Google</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-4xl sm:text-5xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:meta"></span><span class="font-heading font-semibold text-lg text-dark-400 dark:text-dark-300 hidden sm:inline">Meta</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-4xl sm:text-5xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:nvidia"></span><span class="font-heading font-semibold text-lg text-dark-400 dark:text-dark-300 hidden sm:inline">NVIDIA</span></div>
+                </div>
+            </div>
+            <div class="reveal reveal-d3 mb-8">
+                <p class="font-accent text-lg tracking-widest text-dark-300 dark:text-dark-400 text-center mb-6">GOLD</p>
+                <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-14">
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-3xl sm:text-4xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:stripe"></span><span class="font-heading font-medium text-dark-400 dark:text-dark-300 hidden sm:inline">Stripe</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-3xl sm:text-4xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:vercel"></span><span class="font-heading font-medium text-dark-400 dark:text-dark-300 hidden sm:inline">Vercel</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-3xl sm:text-4xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:figma"></span><span class="font-heading font-medium text-dark-400 dark:text-dark-300 hidden sm:inline">Figma</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-3xl sm:text-4xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:cloudflare"></span><span class="font-heading font-medium text-dark-400 dark:text-dark-300 hidden sm:inline">Cloudflare</span></div>
+                </div>
+            </div>
+            <div class="reveal reveal-d5">
+                <p class="font-accent text-lg tracking-widest text-dark-300 dark:text-dark-400 text-center mb-6">SILVER</p>
+                <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-2xl sm:text-3xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:supabase"></span><span class="font-body text-sm text-dark-400 dark:text-dark-300 hidden sm:inline">Supabase</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-2xl sm:text-3xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:linear"></span><span class="font-body text-sm text-dark-400 dark:text-dark-300 hidden sm:inline">Linear</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-2xl sm:text-3xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:notion"></span><span class="font-body text-sm text-dark-400 dark:text-dark-300 hidden sm:inline">Notion</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-2xl sm:text-3xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:loom"></span><span class="font-body text-sm text-dark-400 dark:text-dark-300 hidden sm:inline">Loom</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-2xl sm:text-3xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:airtable"></span><span class="font-body text-sm text-dark-400 dark:text-dark-300 hidden sm:inline">Airtable</span></div>
+                    <div class="sponsor-logo flex items-center gap-2 cursor-pointer"><span class="iconify text-2xl sm:text-3xl text-dark-400 dark:text-dark-300" data-icon="simple-icons:resend"></span><span class="font-body text-sm text-dark-400 dark:text-dark-300 hidden sm:inline">Resend</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section id="tickets" class="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden bg-dark-900">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-1/3 w-[500px] h-[500px] rounded-full opacity-15 animate-[blob1_20s_ease-in-out_infinite]" style="background:radial-gradient(circle,#FF6B5A,transparent 70%);filter:blur(100px)"></div>
+            <div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full opacity-10 animate-[blob2_25s_ease-in-out_infinite]" style="background:radial-gradient(circle,#00E8A2,transparent 70%);filter:blur(100px)"></div>
+        </div>
+        <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        <div class="relative z-10 max-w-3xl mx-auto text-center">
+            <div class="reveal">
+                <span class="font-accent text-6xl sm:text-8xl tracking-wider text-white/5 block mb-4">2025</span>
+                <h2 class="font-display text-4xl sm:text-6xl font-bold text-white leading-tight mb-6">Don't Miss<br><span class="italic" style="background:linear-gradient(135deg,#FF6B5A,#F5A623);-webkit-background-clip:text;-webkit-text-fill-color:transparent">The Future</span></h2>
+                <p class="font-body text-white/50 text-lg max-w-lg mx-auto mb-10">Early bird pricing ends February 28. Secure your spot at the biggest tech summit of the year.</p>
+            </div>
+            <!-- Pricing Cards -->
+            <div class="reveal reveal-d2 grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+                <div class="glass rounded-2xl p-6 border border-white/5 hover:border-coral-500/30 transition-colors">
+                    <p class="font-nav text-xs uppercase tracking-widest text-white/40 mb-2">Standard</p>
+                    <p class="font-accent text-4xl text-white">$299</p>
+                    <p class="font-body text-xs text-white/30 mt-2">Conference access</p>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-coral-500/40 relative" style="background:linear-gradient(135deg,rgba(255,107,90,.08),rgba(255,107,90,.02))">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-coral-500 text-white font-nav text-[10px] uppercase tracking-wider">Popular</span>
+                    <p class="font-nav text-xs uppercase tracking-widest text-coral-400 mb-2">Pro</p>
+                    <p class="font-accent text-4xl text-white">$599</p>
+                    <p class="font-body text-xs text-white/30 mt-2">All stages + workshops</p>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-white/5 hover:border-mint-500/30 transition-colors">
+                    <p class="font-nav text-xs uppercase tracking-widest text-white/40 mb-2">VIP</p>
+                    <p class="font-accent text-4xl text-white">$999</p>
+                    <p class="font-body text-xs text-white/30 mt-2">Everything + speaker dinner</p>
+                </div>
+            </div>
+            <div class="reveal reveal-d4">
+                <a href="#" class="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-white font-heading font-semibold text-base animate-[pulseGlow_2s_ease-in-out_infinite]" style="background:linear-gradient(135deg,#FF6B5A,#E84530)">
+                    <span class="iconify text-xl" data-icon="mdi:ticket-confirmation-outline"></span>
+                    Book Your Pass Now
+                    <span class="iconify text-lg" data-icon="mdi:arrow-right"></span>
+                </a>
+                <p class="font-body text-white/20 text-xs mt-4">Limited to 5,000 attendees · Sold out in 2024</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="py-16 px-4 sm:px-6 border-t border-dark-200 dark:border-dark-700">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2 md:col-span-1">
+                    <span class="font-accent text-3xl tracking-[0.15em] text-coral-500">NEXUS</span>
+                    <p class="font-body text-sm text-dark-400 dark:text-dark-300 mt-3 leading-relaxed">The world's most exciting tech summit. San Francisco, 2026.</p>
+                    <div class="flex items-center gap-3 mt-4">
+                        <a href="#" class="w-9 h-9 rounded-full border border-dark-200 dark:border-dark-600 flex items-center justify-center text-dark-400 dark:text-dark-300 hover:text-coral-500 hover:border-coral-500 transition-colors"><span class="iconify text-lg" data-icon="mdi:twitter"></span></a>
+                        <a href="#" class="w-9 h-9 rounded-full border border-dark-200 dark:border-dark-600 flex items-center justify-center text-dark-400 dark:text-dark-300 hover:text-coral-500 hover:border-coral-500 transition-colors"><span class="iconify text-lg" data-icon="mdi:instagram"></span></a>
+                        <a href="#" class="w-9 h-9 rounded-full border border-dark-200 dark:border-dark-600 flex items-center justify-center text-dark-400 dark:text-dark-300 hover:text-coral-500 hover:border-coral-500 transition-colors"><span class="iconify text-lg" data-icon="mdi:linkedin"></span></a>
+                        <a href="#" class="w-9 h-9 rounded-full border border-dark-200 dark:border-dark-600 flex items-center justify-center text-dark-400 dark:text-dark-300 hover:text-coral-500 hover:border-coral-500 transition-colors"><span class="iconify text-lg" data-icon="mdi:youtube"></span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading text-sm font-semibold text-dark-800 dark:text-white mb-4">Event</h4>
+                    <ul class="space-y-2 font-body text-sm text-dark-400 dark:text-dark-300">
+                        <li><a href="#schedule" class="hover:text-coral-500 transition-colors">Schedule</a></li>
+                        <li><a href="#speakers" class="hover:text-coral-500 transition-colors">Speakers</a></li>
+                        <li><a href="#venue" class="hover:text-coral-500 transition-colors">Venue</a></li>
+                        <li><a href="#tickets" class="hover:text-coral-500 transition-colors">Tickets</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-sm font-semibold text-dark-800 dark:text-white mb-4">Resources</h4>
+                    <ul class="space-y-2 font-body text-sm text-dark-400 dark:text-dark-300">
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">Code of Conduct</a></li>
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">Press Kit</a></li>
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">Scholarships</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-sm font-semibold text-dark-800 dark:text-white mb-4">Past Events</h4>
+                    <ul class="space-y-2 font-body text-sm text-dark-400 dark:text-dark-300">
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">NEXUS 2024</a></li>
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">NEXUS 2023</a></li>
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">NEXUS 2022</a></li>
+                        <li><a href="#" class="hover:text-coral-500 transition-colors">NEXUS 2021</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-dark-200 dark:border-dark-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="font-body text-xs text-dark-400 dark:text-dark-300">© 2025 NEXUS Summit. All rights reserved.</p>
+                <div class="flex items-center gap-4 font-body text-xs text-dark-400 dark:text-dark-300">
+                    <a href="#" class="hover:text-coral-500 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-coral-500 transition-colors">Terms</a>
+                    <a href="#" class="hover:text-coral-500 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ FLOATING TICKET BUTTON ============ -->
+    <div id="floatingTicket" class="floating-ticket fixed bottom-6 right-6 z-30">
+        <a href="#tickets" class="flex items-center gap-2 px-5 py-3 rounded-2xl text-white font-heading font-semibold text-sm shadow-2xl" style="background:linear-gradient(135deg,#FF6B5A,#E84530)">
+            <span class="iconify text-lg" data-icon="mdi:ticket-outline"></span>
+            <span class="hidden sm:inline">Get Tickets</span>
+        </a>
+    </div>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script>
+        // ===== DATA =====
+        const scheduleData = {
+            alpha: [
+                { time:'09:00', end:'10:00', title:'Opening Keynote: The AI Revolution Is Here', speaker:'Dr. Sarah Chen', tag:'Keynote', duration:'60 min' },
+                { time:'10:30', end:'12:00', title:'Deep Learning in Production: Lessons from Scale', speaker:'James Okafor', tag:'Workshop', duration:'90 min' },
+                { time:'13:00', end:'13:45', title:'Generative AI: Beyond the Hype Cycle', speaker:'Dr. Sarah Chen', tag:'Talk', duration:'45 min' },
+                { time:'14:00', end:'15:00', title:'Ethics in AI: Building Responsible Systems', speaker:'Panel — 4 Speakers', tag:'Panel', duration:'60 min' },
+                { time:'15:30', end:'16:30', title:'Computer Vision Breakthroughs of 2025', speaker:'Alex Müller', tag:'Talk', duration:'60 min' },
+            ],
+            beta: [
+                { time:'09:00', end:'09:45', title:'Building for the Edge: A New Paradigm', speaker:'Alex Müller', tag:'Talk', duration:'45 min' },
+                { time:'10:00', end:'11:30', title:'Serverless Architecture Deep Dive', speaker:'Marcus Rivera', tag:'Workshop', duration:'90 min' },
+                { time:'13:00', end:'13:45', title:'Modern CSS Techniques You Need to Know', speaker:'Elena Vasquez', tag:'Talk', duration:'45 min' },
+                { time:'14:00', end:'15:00', title:'Cloud-Native Microservices at 10K Scale', speaker:'Marcus Rivera', tag:'Talk', duration:'60 min' },
+                { time:'15:30', end:'16:30', title:'WebAssembly: The Next Frontier', speaker:'Alex Müller', tag:'Workshop', duration:'60 min' },
+            ],
+            gamma: [
+                { time:'09:00', end:'09:45', title:'Zero Trust Architecture in Practice', speaker:'Yuki Tanaka', tag:'Talk', duration:'45 min' },
+                { time:'10:00', end:'11:30', title:'Smart Contract Security: Audit Masterclass', speaker:'Priya Sharma', tag:'Workshop', duration:'90 min' },
+                { time:'13:00', end:'13:45', title:'Quantum Computing: Preparing for the Threat', speaker:'Yuki Tanaka', tag:'Talk', duration:'45 min' },
+                { time:'14:00', end:'15:00', title:'DeFi Protocol Design Patterns', speaker:'Priya Sharma', tag:'Talk', duration:'60 min' },
+                { time:'15:30', end:'16:30', title:'Bug Bounty Masterclass: Real-World Cases', speaker:'Yuki Tanaka', tag:'Workshop', duration:'60 min' },
+            ],
+            delta: [
+                { time:'09:00', end:'09:45', title:'Design Systems at Scale: Figma to Code', speaker:'Elena Vasquez', tag:'Talk', duration:'45 min' },
+                { time:'10:00', end:'11:00', title:'Motion Design Principles for the Web', speaker:'Fatima Al-Rashid', tag:'Workshop', duration:'60 min' },
+                { time:'13:00', end:'13:45', title:'Accessibility-First Design: Beyond Compliance', speaker:'Fatima Al-Rashid', tag:'Talk', duration:'45 min' },
+                { time:'14:00', end:'15:00', title:'AI-Powered Design Tools: Threat or Opportunity?', speaker:'Elena Vasquez', tag:'Panel', duration:'60 min' },
+                { time:'15:30', end:'16:30', title:'UX Research Methods That Actually Work', speaker:'Fatima Al-Rashid', tag:'Workshop', duration:'60 min' },
+            ]
+        };
+
+        const speakers = [
+            { name:'Dr. Sarah Chen', role:'AI Research Lead', company:'DeepMind', img:'https://picsum.photos/seed/nexus-sarah/300/400', twitter:'#', linkedin:'#', github:'#', track:'alpha' },
+            { name:'Marcus Rivera', role:'CTO', company:'CloudScale', img:'https://picsum.photos/seed/nexus-marcus/300/400', twitter:'#', linkedin:'#', github:'#', track:'beta' },
+            { name:'Yuki Tanaka', role:'Security Architect', company:'ChainGuard', img:'https://picsum.photos/seed/nexus-yuki/300/400', twitter:'#', linkedin:'#', github:'#', track:'gamma' },
+            { name:'Elena Vasquez', role:'Design Director', company:'Figma', img:'https://picsum.photos/seed/nexus-elena/300/400', twitter:'#', linkedin:'#', github:'#', track:'delta' },
+            { name:'James Okafor', role:'ML Engineer', company:'OpenAI', img:'https://picsum.photos/seed/nexus-james/300/400', twitter:'#', linkedin:'#', github:'#', track:'alpha' },
+            { name:'Priya Sharma', role:'Blockchain Lead', company:'Ethereum Foundation', img:'https://picsum.photos/seed/nexus-priya/300/400', twitter:'#', linkedin:'#', github:'#', track:'gamma' },
+            { name:'Alex Müller', role:'VP Engineering', company:'Vercel', img:'https://picsum.photos/seed/nexus-alex/300/400', twitter:'#', linkedin:'#', github:'#', track:'beta' },
+            { name:'Fatima Al-Rashid', role:'UX Research Lead', company:'Google', img:'https://picsum.photos/seed/nexus-fatima/300/400', twitter:'#', linkedin:'#', github:'#', track:'delta' },
+        ];
+
+        const trackColors = {
+            alpha: { bg:'bg-coral-500', text:'text-coral-500', border:'border-coral-500', light:'bg-coral-50 dark:bg-coral-500/10', dot:'bg-coral-500', tagBg:'bg-coral-100 dark:bg-coral-500/20', tagText:'text-coral-600 dark:text-coral-400' },
+            beta: { bg:'bg-mint-500', text:'text-mint-500', border:'border-mint-500', light:'bg-mint-50 dark:bg-mint-500/10', dot:'bg-mint-500', tagBg:'bg-mint-100 dark:bg-mint-500/20', tagText:'text-mint-600 dark:text-mint-400' },
+            gamma: { bg:'bg-amber-500', text:'text-amber-500', border:'border-amber-500', light:'bg-amber-50 dark:bg-amber-500/10', dot:'bg-amber-500', tagBg:'bg-amber-100 dark:bg-amber-500/20', tagText:'text-amber-600 dark:text-amber-400' },
+            delta: { bg:'bg-berry-500', text:'text-berry-500', border:'border-berry-500', light:'bg-berry-50 dark:bg-berry-500/10', dot:'bg-berry-500', tagBg:'bg-berry-100 dark:bg-berry-500/20', tagText:'text-berry-600 dark:text-berry-400' },
+        };
+
+        // ===== RENDER SCHEDULE =====
+        let currentTrack = 'alpha';
+        function renderSchedule(track) {
+            const grid = document.getElementById('scheduleGrid');
+            const sessions = scheduleData[track];
+            const c = trackColors[track];
+            grid.innerHTML = sessions.map((s, i) => `
+                <div class="reveal reveal-d${i+1} visible flex flex-col sm:flex-row gap-3 sm:gap-6 bg-white/70 dark:bg-dark-800/50 glass rounded-2xl p-5 sm:p-6 border border-dark-200/50 dark:border-dark-600/30 hover:border-${track === 'alpha' ? 'coral' : track === 'beta' ? 'mint' : track === 'gamma' ? 'amber' : 'berry'}-500/30 transition-all group cursor-pointer">
+                    <div class="sm:w-28 shrink-0">
+                        <div class="font-accent text-2xl sm:text-3xl ${c.text}">${s.time}</div>
+                        <div class="font-nav text-xs text-dark-400 dark:text-dark-300 mt-0.5">${s.end} · ${s.duration}</div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md ${c.tagBg} ${c.tagText} font-nav text-[11px] font-medium uppercase tracking-wider">${s.tag}</span>
+                        </div>
+                        <h3 class="font-heading text-base sm:text-lg font-semibold text-dark-800 dark:text-white group-hover:${c.text} transition-colors">${s.title}</h3>
+                        <p class="font-body text-sm text-dark-400 dark:text-dark-300 mt-1">
+                            <span class="iconify inline text-sm mr-1 ${c.text}" data-icon="mdi:account-outline"></span>${s.speaker}
+                        </p>
+                    </div>
+                    <div class="hidden sm:flex items-center">
+                        <span class="iconify text-xl text-dark-300 dark:text-dark-500 group-hover:${c.text} group-hover:translate-x-1 transition-all" data-icon="mdi:arrow-right"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTrack(track) {
+            if (track === currentTrack) return;
+            const grid = document.getElementById('scheduleGrid');
+            grid.classList.add('fading');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.classList.remove('bg-white/70','dark:bg-dark-800/70','shadow-sm');
+            });
+            setTimeout(() => {
+                currentTrack = track;
+                renderSchedule(track);
+                grid.classList.remove('fading');
+                const btn = document.querySelector(`.tab-btn[data-track="${track}"]`);
+                btn.classList.add('active','bg-white/70','dark:bg-dark-800/70','shadow-sm');
+            }, 250);
+        }
+
+        // ===== RENDER SPEAKERS =====
+        function renderSpeakers() {
+            const grid = document.getElementById('speakersGrid');
+            grid.innerHTML = speakers.map((s, i) => {
+                const c = trackColors[s.track];
+                return `
+                <div class="speaker-card reveal reveal-d${i+1} bg-white/70 dark:bg-dark-800/70 glass rounded-2xl overflow-hidden border border-dark-200/50 dark:border-dark-600/30 group cursor-pointer" style="box-shadow:0 0 0 0 transparent" onmouseenter="this.style.boxShadow='0 8px 30px ${s.track==='alpha'?'rgba(255,107,90,.15)':s.track==='beta'?'rgba(0,232,162,.15)':s.track==='gamma'?'rgba(245,166,35,.15)':'rgba(232,69,107,.15)'}'" onmouseleave="this.style.boxShadow='0 0 0 0 transparent'">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${s.img}" alt="${s.name}" class="speaker-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 left-3">
+                            <span class="w-3 h-3 rounded-full ${c.dot} inline-block"></span>
+                        </div>
+                        <div class="social-links absolute bottom-3 right-3 flex items-center gap-2">
+                            <a href="${s.twitter}" class="w-8 h-8 rounded-full bg-white/20 glass flex items-center justify-center text-white hover:bg-white/40 transition-colors"><span class="iconify text-sm" data-icon="mdi:twitter"></span></a>
+                            <a href="${s.linkedin}" class="w-8 h-8 rounded-full bg-white/20 glass flex items-center justify-center text-white hover:bg-white/40 transition-colors"><span class="iconify text-sm" data-icon="mdi:linkedin"></span></a>
+                            <a href="${s.github}" class="w-8 h-8 rounded-full bg-white/20 glass flex items-center justify-center text-white hover:bg-white/40 transition-colors"><span class="iconify text-sm" data-icon="mdi:github"></span></a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-base font-semibold text-dark-800 dark:text-white">${s.name}</h3>
+                        <p class="font-body text-sm text-dark-400 dark:text-dark-300 mt-0.5">${s.role}</p>
+                        <p class="font-nav text-xs ${c.text} mt-1 font-medium">${s.company}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // ===== THEME TOGGLE =====
+        function toggleTheme() {
+            document.documentElement.classList.add('theme-transitioning');
+            document.documentElement.classList.toggle('dark');
+            setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 500);
+        }
+
+        // ===== DRAWER =====
+        function openDrawer() {
+            document.getElementById('drawerOverlay').classList.add('active');
+            document.getElementById('hamburgerBtn').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDrawer() {
+            document.getElementById('drawerOverlay').classList.remove('active');
+            document.getElementById('hamburgerBtn').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('drawerOverlay').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeDrawer();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDrawer();
+        });
+
+        // ===== COUNTDOWN =====
+        function updateCountdown() {
+            const target = new Date('2026-03-15T09:00:00-07:00').getTime();
+            const now = Date.now();
+            const diff = Math.max(0, target - now);
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('cd-days').textContent = String(d).padStart(3, '0');
+            document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        const floatingTicket = document.getElementById('floatingTicket');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('bg-surface-50/80','dark:bg-dark-900/80','glass','shadow-lg','shadow-dark-900/5','dark:shadow-black/20','border-b','border-dark-200/50','dark:border-dark-700/50');
+            } else {
+                navbar.classList.remove('bg-surface-50/80','dark:bg-dark-900/80','glass','shadow-lg','shadow-dark-900/5','dark:shadow-black/20','border-b','border-dark-200/50','dark:border-dark-700/50');
+            }
+            if (window.scrollY > 600) {
+                floatingTicket.classList.add('visible');
+            } else {
+                floatingTicket.classList.remove('visible');
+            }
+        });
+
+        // ===== SCROLL REVEAL =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Counter animation
+                    if (entry.target.querySelector('.counter')) {
+                        entry.target.querySelectorAll('.counter').forEach(animateCounter);
+                    }
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const countedElements = new Set();
+        function animateCounter(el) {
+            if (countedElements.has(el)) return;
+            countedElements.add(el);
+            const target = parseInt(el.dataset.target);
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                el.textContent = Math.floor(target * eased).toLocaleString();
+                if (progress < 1) requestAnimationFrame(update);
+                else el.textContent = target.toLocaleString() + (target >= 1000 ? '+' : '');
+            }
+            requestAnimationFrame(update);
+        }
+
+        // ===== INIT =====
+        renderSchedule('alpha');
+        renderSpeakers();
+        // Re-observe dynamically added reveal elements
+        setTimeout(() => {
+            document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+        }, 100);
+        // Activate first tab style
+        document.querySelector('.tab-btn[data-track="alpha"]').classList.add('bg-white/70','dark:bg-dark-800/70','shadow-sm');
+    </script>
+</body>
+</html>
